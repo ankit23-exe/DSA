@@ -1,13 +1,16 @@
 func subarraySum(nums []int, k int) int {
-    ans :=0
-    for i :=0;i<len(nums);i++{
-        cur_sum:=0
-        for j:=i;j<len(nums);j++{
-            cur_sum+=nums[j]
-            if cur_sum==k{
-                ans++
-            }
-        }
+    ans:=0
+
+    freq :=make(map[int]int)
+    freq[0]++
+    prefixsum :=0
+    for _,num := range nums{
+        prefixsum+=num
+
+        ans += freq[prefixsum-k]
+        freq[prefixsum]++
     }
-    return ans;
+
+    return ans
+
 }
