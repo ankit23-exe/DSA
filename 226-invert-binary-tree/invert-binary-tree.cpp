@@ -14,12 +14,12 @@ public:
     TreeNode* invertTree(TreeNode* root) {
         if(!root) return root;
 
-        root->left = invertTree(root->left);
-        root->right = invertTree(root->right);
+        TreeNode* temp1 = invertTree(root->left);
+        TreeNode* temp2 = invertTree(root->right);
 
-        TreeNode* temp = root->left;
-        root->left = root->right;
-        root->right = temp;
+        
+        root->left = temp2;
+        root->right = temp1;
 
         return root;
 
